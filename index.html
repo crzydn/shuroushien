@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>就労支援 作業所｜大阪の一般・就労継続支援A/B型</title>
+<meta name="description" content="大阪の就労支援作業所。軽作業・PC・デザイン・実習連携。送迎あり・昼食支援・個別支援計画。見学/体験は毎日受付。" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+<style>
+/* Reset & base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans JP',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fefeff;color:#123246;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{width:100%;max-width:1180px;margin:auto;padding:0 16px}
+.section{padding:56px 0}
+.em{font-weight:800;background:linear-gradient(90deg,#2c8bff,#6bc9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Progress bar */
+.progress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,#6bc9ff,#2fd6a4,#ffc56b);z-index:9999;box-shadow:0 0 16px rgba(107,201,255,.55)}
+
+/* Dot nav */
+.nav-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999}
+.nav-dots a{width:10px;height:10px;border-radius:50%;background:#cfe2f7;border:2px solid #fff;box-shadow:0 0 0 1px #9fc5f5;display:block;transition:transform .15s ease}
+.nav-dots a.active{background:#6bc9ff;transform:scale(1.25)}
+@media(max-width:920px){.nav-dots{display:none}}
+
+/* Header */
+header{position:sticky;top:0;background:#fff;z-index:50;border-bottom:1px solid #e8f2ff;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.brand{font-weight:800;color:#1c4472}
+.brand small{display:block;font-weight:700;color:#2a7dd2}
+
+/* Hero */
+.hero{position:relative;min-height:72vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#f3faff 0%,#ffffff 40%,#f8fdff 60%,#ebf9ff 100%)}
+.hero .shape{position:absolute;inset:auto;width:88vmin;height:88vmin;background:radial-gradient(circle at 30% 30%,#e1f0ff 0,#bfe0ff 40%,transparent 60%),conic-gradient(from 120deg at 60% 60%,#bfe0ff,transparent 40%);filter:blur(10px);border-radius:50%;animation:float 16s ease-in-out infinite;mix-blend:multiply;opacity:.9}
+.hero .content{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;width:100%;max-width:1180px;padding:24px 16px;position:relative}
+.hero .copy{background:#fff;border:1px solid #eaf4ff;border-radius:18px;padding:22px;box-shadow:0 18px 48px rgba(107,201,255,.18)}
+.hero h1{font-size:clamp(24px,4vw,42px);line-height:1.22;margin:0 0 8px;color:#1b3552}
+.hero p{color:#374f5b;margin:0 0 14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.55rem;border-radius:16px;padding:14px 18px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.06);transition:transform .12s ease, box-shadow .12s ease;border:1px solid #cfe1f5}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.btn.primary{background:linear-gradient(135deg,#2c8bff 0%, #6bc9ff 55%, #2fd6a4 100%);color:#fff;border-color:transparent;box-shadow:0 14px 34px rgba(44,139,255,.25)}
+.btn.ghost{background:#fff;color:#21425b}
+.hero .visual{position:relative;border-radius:18px;overflow:hidden;min-height:320px;background:linear-gradient(180deg,#dff0ff,#ffffff);box-shadow:0 18px 48px rgba(0,0,0,.08)}
+.hero .visual .parallax{position:absolute;inset:0;background:url('work-hero.png') center/cover no-repeat;transform:translateY(0);will-change:transform}
+/* ▼ヒーロー画像差し込み位置コメント：
+   - 差し替え予定ファイル: work-hero.png（透過PNG推奨）
+   - 代替案: hero-office.jpg（実写）／hero-team.png（イラスト）
+   - 目安サイズ: 横 1600px 以上（アートボード内で安全エリア考慮）
+*/
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@media(max-width:920px){.hero .content{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
+
+/* Sections */
+.h2{font-size:clamp(18px,2.6vw,28px);margin-bottom:14px}
+.section-card{background:#fff;border:1px solid #e6eef8;border-radius:16px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card3d{background:#fff;border:1px solid #e7f3ff;border-radius:16px;padding:18px;box-shadow:0 14px 34px rgba(40,130,220,.08);transform-style:preserve-3d;transition:transform .14s ease, box-shadow .18s ease}
+.card3d h3{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.card3d p{margin:0;color:#3c5562}
+.card3d:hover{box-shadow:0 26px 64px rgba(40,130,220,.16)}
+@media(max-width:920px){.grid-3{grid-template-columns:1fr}}
+
+/* KPI */
+.kpi-circles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:#fff;border:1px solid #e6eef8;border-radius:16px;padding:14px;text-align:center}
+.kpi svg{width:96px;height:96px}
+.kpi .ring{stroke-linecap:round;filter:drop-shadow(0 3px 8px rgba(0,0,0,.08))}
+.kpi .num{font-weight:800;font-size:24px}
+.kpi .lbl{font-size:12px;color:#547080}
+@media(max-width:920px){.kpi-circles{grid-template-columns:repeat(2,1fr)}}
+
+/* Blog */
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{border:1px solid #cfe6ff;background:#fff;border-radius:14px;padding:8px 12px;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#f2f9ff,#ffffff);box-shadow:inset 0 0 0 2px #bfe5ff}
+.tab:focus-visible{box-shadow:0 0 0 3px rgba(191,229,255,.9)}
+.embed{border:1px solid #e0ecf9;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.embed iframe{width:100%;height:420px;border:0;background:#fff}
+/* ▼ブログサムネイルやロゴ差し込みコメント：自社note/WordPressのOGP画像を表示する場合は、iframe上に独自リストを用意して置換可能 */
+
+/* Voices */
+.snap-wrap{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:12px;padding-bottom:8px}
+.snap-card{flex:0 0 80%;max-width:460px;scroll-snap-align:start;background:linear-gradient(180deg,#ffffff 0%,#f7fbff 100%);border:1px solid #e7f3ff;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+@media(min-width:1020px){.snap-card{flex:0 0 31%}}
+
+/* Footer */
+.footer{background:#0c2a3d;color:#e9f6ff;margin-top:56px}
+.footer .inner{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;padding:24px 0}
+.footer a{color:#bfe5ff;text-decoration:underline}
+.small{font-size:12px;color:#b9d5e9}
+@media(max-width:880px){.footer .inner{grid-template-columns:1fr}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px) scale(.98);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.75,.25,1)}
+.reveal.show{opacity:1;transform:translateY(0) scale(1)}
+:focus-visible{outline:3px solid rgba(107,201,255,.6); outline-offset:2px; border-radius:8px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important}.parallax{transform:none !important}}
+
+/* Floating LINE Button */
+.float-line{position:fixed;right:16px;bottom:24px;z-index:1000;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#00c300;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.18);transition:transform .15s ease}
+.float-line:hover{transform:translateY(-2px)}
+.float-line i{font-size:22px}
+@media(max-width:560px){.float-line{right:14px;bottom:82px}}
+
+/* SNS grid cards */
+.sns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.sns-grid{grid-template-columns:1fr}}
+.sns-card{background:#fff;border:1px solid #e6eef8;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.sns-card h3{margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.sns-note{font-size:12px;color:#5a7383;margin-top:8px}
+.qr{display:flex;gap:12px;align-items:center}
+.qr img{width:120px;height:120px;object-fit:contain;border-radius:8px;border:1px solid #e6eef8}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav class="nav-dots" aria-label="ページ内ナビ">
+  <a href="#hero" aria-label="ヒーロー"></a>
+  <a href="#services" aria-label="サービス"></a>
+  <a href="#kpi" aria-label="実績"></a>
+  <a href="#blog" aria-label="ブログ"></a>
+  <a href="#voices" aria-label="利用者の声"></a>
+  <a href="#contact" aria-label="お問い合わせ"></a>
+</nav>
+
+<header>
+  <div class="header-inner container">
+    <div class="brand">みらいステップ <small><span class="em">就労支援 作業所</span></small></div>
+    <nav aria-label="上部ナビ">
+      <a href="#services">サービス</a>｜<a href="#kpi">実績</a>｜<a href="#blog">ブログ</a>｜<a href="#contact">見学・体験</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="shape" style="left:-8vmin;top:-6vmin"></div>
+  <div class="shape" style="right:-10vmin;bottom:-6vmin;animation-delay:-6s"></div>
+  <div class="content container">
+    <div class="copy reveal">
+      <h1 id="hero-title">あなたの「働きたい」を形にする場所<br><span class="em">就労支援 作業所</span></h1>
+      <p>軽作業・PC・デザイン・清掃・実習連携まで。個別支援計画で、できるから始める。送迎・昼食・出勤スコア化で習慣化を支援します。</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact"><i class="fa-solid fa-paper-plane"></i> 見学・体験の申込み</a>
+        <a class="btn ghost" href="#services"><i class="fa-solid fa-list-check"></i> サービスを見る</a>
+      </div>
+    </div>
+    <div class="visual reveal" aria-hidden="true">
+      <div class="parallax" data-parallax></div>
+      <!-- ▼差し替えコメント：
+           ここにヒーローの透過PNG/実写を反映します（ファイル: work-hero.png など）。
+           透明背景の人物イラスト+淡背景の組み合わせを推奨。 -->
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section reveal" aria-labelledby="services-title">
+  <div class="container">
+    <h2 id="services-title" class="h2">できるから始める：プログラム一覧</h2>
+    <div class="grid-3">
+      <article class="card3d" data-tilt><h3><i class="fa-solid fa-box-open"></i> 軽作業</h3><p>梱包・シール貼り・検品など集中しやすい作業を小ロットで提供。</p></article>
+      <article class="card3d" data-tilt><h3><i class="fa-solid fa-computer"></i> PC・クリエイティブ</h3><p>タイピング・データ入力・画像加工・簡単デザインの基礎。</p></article>
+      <article class="card3d" data-tilt><h3><i class="fa-solid fa-broom"></i> 清掃・メンテ</h3><p>施設内/近隣の清掃で体力と時間感覚を育てる。</p></article>
+      <article class="card3d" data-tilt><h3><i class="fa-solid fa-people-arrows"></i> コミュニケーション</h3><p>短時間の交流/発表、SSTで報連相の型を習得。</p></article>
+      <article class="card3d" data-tilt><h3><i class="fa-solid fa-route"></i> 一般就労への移行</h3><p>実習連携・履歴書/面接練習・実務体験の同席支援。</p></article>
+      <article class="card3d" data-tilt><h3><i class="fa-solid fa-utensils"></i> 生活支援</h3><p>昼食支援・健康面のセルフモニタ・送迎で通所の不安を軽減。</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section id="kpi" class="section reveal" aria-labelledby="kpi-title">
+  <div class="container">
+    <h2 id="kpi-title" class="h2">数字で見る就労支援</h2>
+    <div class="kpi-circles">
+      <div class="kpi">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#eef5ff" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#6bc9ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326" stroke-dashoffset="326"/></svg>
+        <div class="num" data-target="86">0</div><div class="lbl">定着率（%）</div>
+      </div>
+      <div class="kpi">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#eef5ff" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#2fd6a4" stroke-width="10" stroke-linecap="round" stroke-dasharray="326" stroke-dashoffset="326"/></svg>
+        <div class="num" data-target="42">0</div><div class="lbl">一般就労移行（名）</div>
+      </div>
+      <div class="kpi">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#eef5ff" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#ffc56b" stroke-width="10" stroke-linecap="round" stroke-dasharray="326" stroke-dashoffset="326"/></svg>
+        <div class="num" data-target="3.2">0</div><div class="lbl">平均通所日数/週</div>
+      </div>
+      <div class="kpi">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#eef5ff" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#6b8bff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326" stroke-dashoffset="326"/></svg>
+        <div class="num" data-target="128">0</div><div class="lbl">月間プログラム数</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="section reveal" aria-labelledby="blog-title">
+  <div class="container">
+    <h2 id="blog-title" class="h2">ブログ／お知らせ</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-url="https://note.com/" id="t1">note</button>
+      <button class="tab" role="tab" aria-selected="false" data-url="https://medium.com/" id="t2">Medium</button>
+      <button class="tab" role="tab" aria-selected="false" data-url="https://www.blogger.com/about/" id="t3">Blogger</button>
+    </div>
+    <div class="embed" role="region" aria-label="ブログ埋め込み">
+      <iframe id="blog-frame" title="ブログ埋め込み" src="https://note.com/"></iframe>
+    </div>
+    <!-- ▼ブログ用画像・サムネ差し込みコメント：
+         iframeがCORS等で不安定な場合は、RSSから最新記事カードを静的生成し、
+         サムネ（OGP画像）を <picture> でWebP/PNG提供に切替可能。 -->
+    <p class="small">※ 本番ではご自身のブログURLをタブの <code>data-url</code> に設定してください。</p>
+  </div>
+</section>
+
+<!-- SNS: Instagram embed preview -->
+<section id="sns" class="section reveal" aria-labelledby="sns-title">
+  <div class="container">
+    <div class="section-card">
+      <h2 id="sns-title" class="h2">SNS</h2>
+      <div class="sns-grid">
+        <!-- Instagram -->
+        <article class="sns-card">
+          <h3><i class="fa-brands fa-instagram"></i> Instagram</h3>
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CxXXXXXXXXX/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.06); margin: 1px auto; max-width:540px; width:100%;"></blockquote>
+          <div class="sns-note">data-instgrm-permalink を御社投稿URLに差し替えてください。</div>
+        </article>
+
+        <!-- X(Twitter) -->
+        <article class="sns-card">
+          <h3><i class="fa-brands fa-x-twitter"></i> X（旧Twitter）</h3>
+          <!-- ▼任意のポストを埋め込み。URLを自社ポストに差し替え -->
+          <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">サンプル投稿：就労支援の活動報告や制作物を発信中！</p>&mdash; WorkSupport (@your_account) <a href="https://twitter.com/your_account/status/1700000000000000000">2025年1月10日</a></blockquote>
+          <div class="sns-note">上記リンクを自社ポストURLに差し替えるとプレビュー表示されます。</div>
+        </article>
+
+        <!-- Facebook Page -->
+        <article class="sns-card">
+          <h3><i class="fa-brands fa-facebook"></i> Facebook</h3>
+          <!-- ▼Facebookページのタイムライン埋め込み -->
+          <div class="fb-page" data-href="https://www.facebook.com/yourpage" data-tabs="timeline" data-width="500" data-height="420" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/yourpage" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/yourpage">Facebook Page</a></blockquote></div>
+          <div class="sns-note">data-href を御社のFacebookページURLに差し替えてください。</div>
+        </article>
+      </div>
+
+      <!-- LINE 友だち追加／QR -->
+      <div class="sns-card" style="margin-top:16px">
+        <h3><i class="fa-brands fa-line"></i> LINE 友だち追加</h3>
+        <div class="qr">
+          <!-- ▼QRコード画像差し込み。生成後にファイル名を差し替え -->
+          <img src="line-qr-placeholder.png" alt="LINE 友だち追加 QR（仮）">
+          <div>
+            <div class="line-it-button" data-lang="ja" data-type="friend" data-lineid="@yourlineid" data-count="true" style="display: none;"></div>
+            <div class="sns-note">上のボタンは公式ウィジェット。<code>data-lineid</code> を御社のIDに差し替えると有効化されます。QRは画像差し替えで対応可能です。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section id="voices" class="section reveal" aria-labelledby="voices-title">
+  <div class="container">
+    <h2 id="voices-title" class="h2">利用者・企業の声</h2>
+    <div class="snap-wrap">
+      <article class="snap-card"><b>週2日から始められた</b><p>午前だけ参加→午後も参加へ。出勤スコアで自信がつきました。（B型・20代）</p></article>
+      <article class="snap-card"><b>実習→採用につながった</b><p>報連相の型が企業側にも分かりやすく好評でした。（一般移行・30代）</p></article>
+      <article class="snap-card"><b>無理なくPCに慣れた</b><p>画像加工や簡単なEC作業から段階的に。（A型・20代）</p></article>
+      <article class="snap-card"><b>清掃で体力づくり</b><p>通所のルーティン化で生活リズムが整いました。（B型・40代）</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section reveal" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="section-card">
+      <h2 id="contact-title" class="h2">見学・体験の申込み</h2>
+      <p>電話・メール・LINE・Instagramで受付中。お気軽にどうぞ。</p>
+      <div class="actions" style="flex-wrap:wrap">
+        <a class="btn primary" href="tel:06-0000-0000"><i class="fa-solid fa-phone"></i> 06-0000-0000</a>
+        <a class="btn ghost" href="mailto:info@worksupport.jp"><i class="fa-solid fa-envelope"></i> info@worksupport.jp</a>
+        <a class="btn ghost" href="https://line.me/R/ti/p/" target="_blank" rel="noopener"><i class="fa-brands fa-line"></i> LINEで相談</a>
+        <a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE / POLICY (厚労省ガイドライン準拠) -->
+<section id="policy" class="section reveal" aria-labelledby="policy-title">
+  <div class="container">
+    <div class="section-card">
+      <h2 id="policy-title" class="h2">運営ポリシー・ガイドライン</h2>
+      <div class="grid-3" style="gap:16px">
+        <article class="card3d" data-tilt>
+          <h3><i class="fa-solid fa-shield-heart"></i> 個人情報保護・外部送信</h3>
+          <p>個人情報保護法・関連指針に基づき、取得・利用・保存・廃棄の各段階で安全管理措置を講じます。アクセス解析等の外部送信については目的・手段・停止方法を明示します。</p>
+          <p class="small">PDF: 個人情報保護方針／外部送信ポリシー</p>
+        </article>
+        <article class="card3d" data-tilt>
+          <h3><i class="fa-solid fa-scale-balanced"></i> 障害者総合支援法・指定基準</h3>
+          <p>指定就労継続支援A/B型の基準および運営規程を遵守。支援記録・個別支援計画の作成・モニタリング・評価を適正に実施します。</p>
+          <p class="small">PDF: 運営規程（就労支援）／重要事項説明書（就労支援）</p>
+        </article>
+        <article class="card3d" data-tilt>
+          <h3><i class="fa-solid fa-comments"></i> 苦情解決・相談窓口</h3>
+          <p>ご意見・苦情は事業所窓口または第三者委員へ。必要に応じて所轄行政・相談支援専門員とも連携します。</p>
+          <ul class="small" style="margin:6px 0 0 18px">
+            <li>事業所窓口：06-0000-0000 / info@worksupport.jp</li>
+            <li>第三者委員：＿＿＿＿（連絡先：＿＿＿＿）</li>
+          </ul>
+        </article>
+      </div>
+      <div class="actions" style="margin-top:12px; flex-wrap:wrap">
+        <a class="btn ghost" href="重要事項説明書（就労支援）.pdf" download><i class="fa-solid fa-file-lines"></i> 重要事項説明書</a>
+        <a class="btn ghost" href="運営規程（就労支援）.pdf" download><i class="fa-solid fa-file-shield"></i> 運営規程</a>
+        <a class="btn ghost" href="個人情報保護方針.pdf" download><i class="fa-solid fa-shield-halved"></i> 個人情報保護方針</a>
+        <a class="btn ghost" href="外部送信ポリシー.pdf" download><i class="fa-solid fa-cookie-bite"></i> 外部送信ポリシー</a>
+        <a class="btn ghost" href="自己評価結果公表シート.pdf" download><i class="fa-solid fa-clipboard-check"></i> 自己評価結果（公表）</a>
+      </div>
+      <p class="small" style="margin-top:8px">※ PDFは最新版のファイルを同名でアップロードしてください。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container inner">
+    <div>
+      <b>みらいステップ（就労支援 作業所）</b><br>
+      <span class="small">〒556-0000 大阪市〇〇区〇〇 1-2-3｜運営：〇〇株式会社｜指定事業所番号：＿＿＿＿｜開所 9:30-16:00（平日）</span>
+    </div>
+    <div class="small">&copy; 2025 Work Support. All rights reserved. <a href="#">プライバシーポリシー</a></div>
+  </div>
+</footer>
+
+<!-- Floating LINE button -->
+<a class="float-line" href="https://line.me/R/ti/p/" target="_blank" rel="noopener" aria-label="LINEで相談"><i class="fa-brands fa-line" aria-hidden="true"></i></a>
+
+<script>
+// Reveal on scroll
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('show')); return; }
+  const io=new IntersectionObserver((ents,o)=>{ ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); o.unobserve(e.target);} }); },{threshold:.2});
+  els.forEach(el=>io.observe(el));
+})();
+
+// Progress bar
+(function(){
+  const bar=document.querySelector('.progress');
+  const onScroll=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight); bar.style.width=(p*100)+'%'; };
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+
+// Parallax hero
+(function(){
+  const p=document.querySelector('[data-parallax]'); if(!p) return;
+  const onScroll=()=>{ const y=window.scrollY||document.documentElement.scrollTop; p.style.transform=`translateY(${y*0.2}px)`; };
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+
+// Side dot nav highlight
+(function(){
+  const links=[...document.querySelectorAll('.nav-dots a')];
+  const ids=links.map(a=>a.getAttribute('href'));
+  const els=ids.map(id=>document.querySelector(id));
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ const i=els.indexOf(e.target); links.forEach(l=>l.classList.remove('active')); if(links[i]) links[i].classList.add('active'); } });
+  },{threshold:0.55});
+  els.forEach(el=>el && io.observe(el));
+})();
+
+// 3D tilt
+(function(){
+  const cards=document.querySelectorAll('[data-tilt]');
+  cards.forEach(card=>{
+    const r=10, d=12;
+    card.addEventListener('mousemove',e=>{
+      const rect=card.getBoundingClientRect();
+      const x=(e.clientX-rect.left)/rect.width; const y=(e.clientY-rect.top)/rect.height;
+      const rx=(.5-y)*r, ry=(x-.5)*r;
+      card.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      card.style.boxShadow=`0 ${d}px ${d*3}px rgba(40,130,220,.16)`;
+    });
+    card.addEventListener('mouseleave',()=>{ card.style.transform='perspective(800px) rotateX(0) rotateY(0)'; card.style.boxShadow=''; });
+  });
+})();
+
+// KPI counters + rings
+(function(){
+  const wrap=document.getElementById('kpi'); if(!wrap) return; let started=false;
+  function animateBlock(k){
+    const num=k.querySelector('.num'); const ring=k.querySelector('.ring'); if(!num||!ring) return;
+    const target=parseFloat(num.getAttribute('data-target')||'0');
+    const total=326; const t0=performance.now(), dur=1000, from=0;
+    function step(now){ const p=Math.min(1,(now-t0)/dur); const eased=1-Math.pow(1-p,3); const cur=from+(target-from)*eased; num.textContent=(Math.round(cur*10)/10).toString(); ring.style.strokeDashoffset=(total-total*eased)+''; if(p<1) requestAnimationFrame(step); else { num.textContent=String(target); ring.style.strokeDashoffset='0'; } }
+    requestAnimationFrame(step);
+  }
+  const io=new IntersectionObserver((ents,o)=>{ if(started) return; if(ents.some(e=>e.isIntersecting)){ started=true; document.querySelectorAll('#kpi .kpi').forEach(animateBlock); o.disconnect(); } },{threshold:.3});
+  io.observe(wrap);
+})();
+
+// Blog tabs
+(function(){
+  const tabs=[...document.querySelectorAll('.tab')]; const frame=document.getElementById('blog-frame');
+  tabs.forEach(t=>t.addEventListener('click',()=>{ tabs.forEach(x=>x.setAttribute('aria-selected','false')); t.setAttribute('aria-selected','true'); const url=t.dataset.url; if(url) frame.src=url; }));
+})();
+</script>
+
+<!-- Instagram embed script（公式） -->
+<script async src="https://www.instagram.com/embed.js"></script>
+
+<!-- Instagram embed script（公式） -->
+<script async src="https://www.instagram.com/embed.js"></script>
+<!-- X(Twitter) widgets -->
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<!-- Facebook SDK -->
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/ja_JP/sdk.js#xfbml=1&version=v19.0" nonce="lp"></script>
+<!-- LINE Social Plugins -->
+<script src="https://www.line-website.com/social-plugins/js/thirdparty/loader.min.js" async defer></script>
+</body>
+</html>
